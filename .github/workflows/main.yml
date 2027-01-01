@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -11,7 +13,6 @@ jobs:
           java-version: '25'
       - run: unzip *.zip -d mod
       - run: cd mod && bash gradlew build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: canefarm-jar
-          path: mod/build/libs/
+      - run: gh release create v${{ github.run_number }} mod/build/libs/*.jar --title "Cane Farm" --notes "jar"
+        env:
+          GH_TOKEN: ${{ github.token }}
