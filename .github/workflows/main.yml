@@ -9,7 +9,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-       - run: unzip *.zip -d mod
+      - run: unzip *.zip -d mod
       - run: cd mod && bash gradlew build
       - uses: actions/upload-artifact@v4
         with:
